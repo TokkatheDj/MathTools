@@ -131,7 +131,7 @@ Open [http://localhost:5174](http://localhost:5174).
 npm test
 ```
 
-54 tests: Slope & Lines (reduced slopes, intercepts, tidy equations, challenge checking), the Balance Scale's solver (x on either side, fractions, negatives, every-x and no-x cases) and the Scientific Calculator's engine (log is base 10, ln, √, and degree-mode trig over a whole expression, e.g. sin(30+60) = 1).
+86 tests: Slope & Lines (reduced slopes, intercepts, tidy equations, challenge checking), the Balance Scale's solver (x on either side, fractions, negatives, every-x and no-x cases), the Scientific Calculator's engine (log is base 10, ln, √, and degree-mode trig over a whole expression, e.g. sin(30+60) = 1), the Number Line, Place Value, Algebra Tiles expressions, Probability, Fraction Models comparison, and the Unit Converter (the conversions students check by hand come out exact).
 
 ### Build for production
 
