@@ -60,7 +60,7 @@ export default function NumberLine() {
     <div className="flex flex-col h-screen bg-red-50 dark:bg-gray-900">
       <ToolHeader title="Number Line" />
       <div className="flex-1 flex flex-col items-center justify-center p-6 gap-6">
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 w-full max-w-3xl">
+        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-lg p-6 w-full max-w-3xl proj-wide">
           <svg ref={svgRef} width="100%" viewBox={`0 0 ${SVG_W} ${SVG_H}`}
             onPointerMove={onPointerMove} onPointerUp={onPointerUp} className="overflow-visible">
             {/* Line */}
@@ -76,7 +76,7 @@ export default function NumberLine() {
                 <g key={v}>
                   <line x1={x} y1={lineY - (major ? 10 : 6)} x2={x} y2={lineY + (major ? 10 : 6)} stroke="#475569" className="dark:stroke-slate-400" strokeWidth={major ? 2 : 1} />
                   {v % labelStep === 0 && (
-                    <text x={x} y={lineY + 26} textAnchor="middle" fontSize="12" fill="#475569" className="dark:fill-slate-300" fontFamily="system-ui">{v}</text>
+                    <text x={x} y={lineY + 26} textAnchor="middle" fontSize="12" fill="#475569" className="proj-tick dark:fill-slate-300" fontFamily="system-ui">{v}</text>
                   )}
                 </g>
               )
@@ -85,7 +85,7 @@ export default function NumberLine() {
             {markers.map(m => (
               <g key={m.id} onPointerDown={onPointerDown(m.id)} style={{ cursor: 'grab' }}>
                 <circle cx={toX(m.value)} cy={lineY - 26} r="16" fill={m.color} opacity="0.9" />
-                <text x={toX(m.value)} y={lineY - 21} textAnchor="middle" fontSize="11" fill="white" fontWeight="bold" fontFamily="system-ui">{m.value}</text>
+                <text x={toX(m.value)} y={lineY - 21} textAnchor="middle" className="proj-tick" fontSize="11" fill="white" fontWeight="bold" fontFamily="system-ui">{m.value}</text>
                 <line x1={toX(m.value)} y1={lineY - 10} x2={toX(m.value)} y2={lineY} stroke={m.color} strokeWidth="2" strokeDasharray="3,2" />
               </g>
             ))}

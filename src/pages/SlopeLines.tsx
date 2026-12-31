@@ -62,7 +62,7 @@ export default function SlopeLines() {
       <div className="flex flex-col lg:flex-row gap-6 p-4 max-w-6xl w-full mx-auto">
         <div className="flex-1 min-w-0">
           <svg
-            ref={svgRef} viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[560px] mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-sm touch-none select-none"
+            ref={svgRef} viewBox={`0 0 ${SIZE} ${SIZE}`} className="w-full max-w-[560px] proj-graph mx-auto bg-white dark:bg-gray-800 rounded-xl shadow-sm touch-none select-none"
             onPointerMove={onPointerMove} onPointerUp={() => (dragging.current = null)} onPointerLeave={() => (dragging.current = null)}
             role="img" aria-label={`Coordinate grid. Point A at (${a.x}, ${a.y}), point B at (${b.x}, ${b.y}). ${slopeIntercept(line)}`}
           >
@@ -73,8 +73,8 @@ export default function SlopeLines() {
                 <line x1={PAD} y1={toY(t)} x2={SIZE - PAD} y2={toY(t)} className={t === 0 ? 'stroke-slate-700 dark:stroke-gray-300' : 'stroke-slate-200 dark:stroke-gray-700'} strokeWidth={t === 0 ? 2 : 1} />
                 {t !== 0 && t % 2 === 0 && (
                   <>
-                    <text x={toX(t)} y={toY(0) + 15} fontSize="12" textAnchor="middle" className="fill-slate-500 dark:fill-gray-400">{t}</text>
-                    <text x={toX(0) - 6} y={toY(t) + 4} fontSize="12" textAnchor="end" className="fill-slate-500 dark:fill-gray-400">{t}</text>
+                    <text x={toX(t)} y={toY(0) + 15} fontSize="12" textAnchor="middle" className="proj-tick fill-slate-500 dark:fill-gray-400">{t}</text>
+                    <text x={toX(0) - 6} y={toY(t) + 4} fontSize="12" textAnchor="end" className="proj-tick fill-slate-500 dark:fill-gray-400">{t}</text>
                   </>
                 )}
               </g>

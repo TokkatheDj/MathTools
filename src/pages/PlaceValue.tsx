@@ -46,14 +46,14 @@ export default function PlaceValue() {
         </div>
 
         {/* Columns */}
-        <div className="flex gap-2 items-end overflow-x-auto pb-2 w-full max-w-4xl">
+        <div className="flex gap-2 items-end overflow-x-auto pb-2 w-full max-w-4xl flex-shrink-0">
           {COLUMNS.map((col, i) => (
             <div key={i} className="flex flex-col items-center gap-1 min-w-[90px] flex-1">
               <div className="text-xs font-semibold text-slate-500 dark:text-gray-400 text-center whitespace-pre-line leading-tight min-h-[32px] flex items-center">{col.name}</div>
               {/* Blocks */}
               <div className="rounded-xl p-2 flex flex-col items-center gap-1 w-full min-h-[180px] justify-end" style={{ backgroundColor: col.bg }}>
                 {Array.from({ length: counts[i] }, (_, bi) => (
-                  <div key={bi} className="w-10 h-10 rounded-lg flex items-center justify-center text-white text-xs font-bold shadow"
+                  <div key={bi} className="w-10 h-10 proj-block rounded-lg flex items-center justify-center text-white text-xs font-bold shadow"
                     style={{ backgroundColor: col.color }}>
                     {col.place >= 1000 ? (col.place / 1000) + 'k' : col.place}
                   </div>

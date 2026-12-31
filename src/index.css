@@ -12,6 +12,62 @@ body {
   background: #f0f4f8;
 }
 
+/* Classroom projector: every size here is in rem, so this makes labels, buttons and spacing 1.4 times bigger together. */
+@media screen and (min-width: 1700px) {
+  html {
+    font-size: 140%;
+  }
+  .text-xs {
+    font-size: 0.9rem;
+    line-height: 1.2rem;
+  }
+  .text-sm {
+    font-size: 1rem;
+    line-height: 1.4rem;
+  }
+  /* drawings measured in pixels */
+  .proj-big {
+    zoom: 1.8;
+  }
+  .proj-mid {
+    zoom: 1.4;
+  }
+  .proj-spin {
+    width: 17rem;
+    height: 17rem;
+  }
+  .proj-wide {
+    max-width: 78rem;
+  }
+  .proj-graph {
+    max-width: min(800px, 80vh);
+  }
+  /* nine blocks, and all six tiles with the bin, still fit the screen height */
+  .proj-block {
+    width: 3.2rem;
+    height: 1.45rem;
+  }
+  .proj-palette {
+    gap: 0.25rem;
+  }
+  .proj-bin {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    padding-top: 0.5rem;
+  }
+  .proj-bin > :first-child {
+    flex: none;
+  }
+  .proj-tick {
+    font-size: 15px;
+  }
+  .recharts-text {
+    font-size: 18px;
+  }
+}
+
 #root {
   min-height: 100vh;
 }

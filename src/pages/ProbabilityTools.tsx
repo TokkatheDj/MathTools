@@ -135,7 +135,7 @@ export default function ProbabilityTools() {
             )}
             {mode === 'dice' && (
               <>
-                <svg width="120" height="120" viewBox="0 0 100 100" className={animating ? 'dice-rolling' : ''}>
+                <svg width="120" height="120" viewBox="0 0 100 100" className={`proj-mid ${animating ? 'dice-rolling' : ''}`}>
                   <rect x="5" y="5" width="90" height="90" rx="16" fill="#1a2e4a" />
                   {DICE_DOTS[parseInt(display) || 1].map(([x, y], i) => (
                     <circle key={i} cx={x} cy={y} r="8" fill="white" />
@@ -151,7 +151,7 @@ export default function ProbabilityTools() {
             {mode === 'spinner' && (
               <>
                 <div className="relative">
-                  <svg width="160" height="160" viewBox="0 0 160 160" style={{ transform: `rotate(${spinAngle}deg)`, transition: spinning ? 'transform 1.6s cubic-bezier(0.25,0.1,0.1,1)' : 'none' }}>
+                  <svg className="proj-spin" width="160" height="160" viewBox="0 0 160 160" style={{ transform: `rotate(${spinAngle}deg)`, transition: spinning ? 'transform 1.6s cubic-bezier(0.25,0.1,0.1,1)' : 'none' }}>
                     {sectors.map((s, i) => {
                       const sweep = 360 / sectors.length
                       const start = (i * sweep - 90) * Math.PI / 180

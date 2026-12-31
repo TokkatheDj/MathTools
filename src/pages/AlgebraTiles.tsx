@@ -19,7 +19,7 @@ function Tile({ type, sign, dragging = false }: { type: TileType; sign: TileSign
   const ink = sign === 1 && 'posInk' in cfg ? cfg.posInk : '#ffffff'
   return (
     <div className="rounded-sm border-2 border-white flex items-center justify-center text-xs font-bold shadow select-none"
-      style={{ width: cfg.w, height: cfg.h, backgroundColor: color, color: ink, opacity: dragging ? 0.5 : 1, transition: 'opacity 0.15s' }}>
+      style={{ width: `${cfg.w / 16}rem`, height: `${cfg.h / 16}rem`, backgroundColor: color, color: ink, opacity: dragging ? 0.5 : 1, transition: 'opacity 0.15s' }}>
       {sign === -1 ? '−' : ''}{cfg.label}
     </div>
   )
@@ -105,7 +105,7 @@ export default function AlgebraTiles() {
           {/* Palette */}
           <div className="bg-white dark:bg-gray-800 rounded-2xl shadow p-4 lg:w-48 flex-shrink-0">
             <div className="text-xs font-semibold text-slate-500 dark:text-gray-400 uppercase tracking-wide mb-3">Tiles</div>
-            <div className="flex flex-wrap lg:flex-col gap-3">
+            <div className="flex flex-wrap lg:flex-col gap-3 proj-palette">
               {([['unit', 1], ['unit', -1], ['x', 1], ['x', -1], ['x2', 1], ['x2', -1]] as [TileType, TileSign][]).map(([type, sign]) => (
                 <div key={`${type}-${sign}`} className="flex items-center gap-2">
                   <PaletteTile id={`pal-${type}-${sign}`} type={type} sign={sign} />
@@ -113,7 +113,7 @@ export default function AlgebraTiles() {
                 </div>
               ))}
             </div>
-            <div className="mt-4 pt-4 border-t border-slate-100 dark:border-gray-700">
+            <div className="proj-bin mt-4 pt-4 border-t border-slate-100 dark:border-gray-700">
               <Trash />
               <div className="text-xs text-slate-500 dark:text-gray-400 mt-1">Drag here to remove</div>
             </div>

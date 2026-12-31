@@ -9,7 +9,7 @@ function FractionCircle({ numerator, denominator, color }: { numerator: number; 
   // NOTHING - so 1/1 showed an empty circle until Oct 2026. Draw the whole circle instead.
   if (denominator === 1) {
     return (
-      <svg width="160" height="160" viewBox="0 0 160 160">
+      <svg className="proj-big" width="160" height="160" viewBox="0 0 160 160">
         <circle cx={cx} cy={cy} r={r} fill={numerator >= 1 ? color : '#e2e8f0'} stroke="#94a3b8" strokeWidth="1.5" />
       </svg>
     )
@@ -27,7 +27,7 @@ function FractionCircle({ numerator, denominator, color }: { numerator: number; 
   })
 
   return (
-    <svg width="160" height="160" viewBox="0 0 160 160">
+    <svg className="proj-big" width="160" height="160" viewBox="0 0 160 160">
       {slices.map((s, i) => (
         <path key={i} d={s.d} fill={s.filled ? color : '#e2e8f0'} stroke="white" strokeWidth="2" />
       ))}
@@ -41,7 +41,7 @@ function FractionBar({ numerator, denominator, color }: { numerator: number; den
   const w = 280, h = 56
   const segW = w / denominator
   return (
-    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
+    <svg className="proj-big" width={w} height={h} viewBox={`0 0 ${w} ${h}`}>
       {Array.from({ length: denominator }, (_, i) => (
         <rect key={i} x={i * segW} y={0} width={segW} height={h}
           fill={i < numerator ? color : '#e2e8f0'} stroke="white" strokeWidth="2" rx="2" />
